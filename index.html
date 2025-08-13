@@ -1,0 +1,804 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechInsights - Your Gateway to Tech Knowledge</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3627080936835023"
+     crossorigin="anonymous"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin: 2rem 0;
+            padding: 4rem 2rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.6);
+        }
+
+        /* Main Content */
+        main {
+            background: white;
+            border-radius: 20px;
+            margin: 2rem 0;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            padding: 2rem;
+        }
+
+        /* Article Cards */
+        .articles-section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #333;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        .article-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+            cursor: pointer;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border-color: #667eea;
+        }
+
+        .article-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .article-tag {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .article-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .article-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .read-more {
+            color: #667eea;
+            font-weight: 600;
+            text-decoration: none;
+            margin-top: 1rem;
+            display: inline-block;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .widget {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .widget h3 {
+            margin-bottom: 1rem;
+            color: #333;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        .popular-post {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .popular-post:last-child {
+            border-bottom: none;
+        }
+
+        .post-thumbnail {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        .post-info h4 {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .post-date {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            text-align: center;
+        }
+
+        .newsletter input {
+            width: 100%;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 5px;
+            margin: 1rem 0;
+            font-size: 1rem;
+        }
+
+        .newsletter button {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter button:hover {
+            background: #ee5a24;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            margin-top: 2rem;
+            padding: 3rem 0 2rem;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .footer-section a {
+            color: #666;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #667eea;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #eee;
+            color: #666;
+        }
+
+        /* Ad Spaces */
+        .ad-space {
+            background: #f0f2f5;
+            border: 2px dashed #ccc;
+            padding: 2rem;
+            text-align: center;
+            margin: 2rem 0;
+            border-radius: 10px;
+            color: #666;
+            font-style: italic;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation */
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">TechInsights</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#tech">Technology</a></li>
+                <li><a href="#tutorials">Tutorials</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <section class="hero fade-in">
+            <h1>Welcome to TechInsights</h1>
+            <p>Discover the latest in technology, programming tutorials, product reviews, and industry insights. Stay ahead with our expert content and comprehensive guides.</p>
+            <a href="#articles" class="cta-button">Explore Articles</a>
+        </section>
+
+        <main class="fade-in">
+            <div class="content-grid">
+                <section class="articles-section" id="articles">
+                    <h2>Latest Articles</h2>
+                    
+                    <article class="article-card" onclick="openArticle(1)">
+                        <div class="article-meta">
+                            <span class="article-tag">Programming</span>
+                            <span>March 15, 2024</span>
+                            <span>5 min read</span>
+                        </div>
+                        <h3>Complete Guide to Modern Web Development</h3>
+                        <p>Learn the essential technologies and frameworks that are shaping the future of web development. From React to Node.js, discover what you need to know to build amazing web applications.</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </article>
+
+                    <div class="ad-space">
+                        <p>Advertisement Space - Google AdSense</p>
+                        <small>728x90 Leaderboard Ad</small>
+                    </div>
+
+                    <article class="article-card" onclick="openArticle(2)">
+                        <div class="article-meta">
+                            <span class="article-tag">AI</span>
+                            <span>March 12, 2024</span>
+                            <span>8 min read</span>
+                        </div>
+                        <h3>Artificial Intelligence in 2024: Trends and Predictions</h3>
+                        <p>Explore the latest developments in AI technology and how they're transforming industries. From machine learning to neural networks, understand the future of artificial intelligence.</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </article>
+
+                    <article class="article-card" onclick="openArticle(3)">
+                        <div class="article-meta">
+                            <span class="article-tag">Mobile</span>
+                            <span>March 10, 2024</span>
+                            <span>6 min read</span>
+                        </div>
+                        <h3>Building Cross-Platform Mobile Apps with React Native</h3>
+                        <p>Discover how to create powerful mobile applications that work on both iOS and Android using React Native. Learn best practices and optimization techniques.</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </article>
+
+                    <div class="ad-space">
+                        <p>Advertisement Space - Google AdSense</p>
+                        <small>728x90 Leaderboard Ad</small>
+                    </div>
+
+                    <article class="article-card" onclick="openArticle(4)">
+                        <div class="article-meta">
+                            <span class="article-tag">Tutorial</span>
+                            <span>March 8, 2024</span>
+                            <span>12 min read</span>
+                        </div>
+                        <h3>JavaScript ES6+ Features Every Developer Should Know</h3>
+                        <p>Master the modern JavaScript features that will make your code cleaner, more efficient, and easier to maintain. Complete with practical examples and use cases.</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </article>
+                </section>
+
+                <aside class="sidebar">
+                    <div class="widget">
+                        <h3>Popular Posts</h3>
+                        <div class="popular-post">
+                            <div class="post-thumbnail"></div>
+                            <div class="post-info">
+                                <h4>10 Best VS Code Extensions for Developers</h4>
+                                <div class="post-date">March 5, 2024</div>
+                            </div>
+                        </div>
+                        <div class="popular-post">
+                            <div class="post-thumbnail"></div>
+                            <div class="post-info">
+                                <h4>Understanding Docker and Containerization</h4>
+                                <div class="post-date">March 3, 2024</div>
+                            </div>
+                        </div>
+                        <div class="popular-post">
+                            <div class="post-thumbnail"></div>
+                            <div class="post-info">
+                                <h4>Python vs JavaScript: Which to Learn First?</h4>
+                                <div class="post-date">March 1, 2024</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ad-space">
+                        <p>Advertisement Space</p>
+                        <small>300x250 Medium Rectangle</small>
+                    </div>
+
+                    <div class="widget newsletter">
+                        <h3>Subscribe to Newsletter</h3>
+                        <p>Get weekly updates on the latest tech trends and tutorials.</p>
+                        <input type="email" placeholder="Enter your email" id="emailInput">
+                        <button onclick="subscribe()">Subscribe</button>
+                    </div>
+
+                    <div class="widget">
+                        <h3>Categories</h3>
+                        <a href="#">Web Development (45)</a>
+                        <a href="#">Mobile Apps (23)</a>
+                        <a href="#">Artificial Intelligence (18)</a>
+                        <a href="#">Programming Languages (34)</a>
+                        <a href="#">DevOps (12)</a>
+                        <a href="#">UI/UX Design (28)</a>
+                    </div>
+
+                    <div class="ad-space">
+                        <p>Advertisement Space</p>
+                        <small>300x600 Skyscraper</small>
+                    </div>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About TechInsights</h3>
+                    <p>We provide high-quality content about technology, programming, and digital innovation. Our mission is to educate and inspire developers and tech enthusiasts worldwide.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Contact Us</a>
+                    <a href="#">Advertise</a>
+                    <a href="#">Write for Us</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <a href="#">Twitter</a>
+                    <a href="#">LinkedIn</a>
+                    <a href="#">GitHub</a>
+                    <a href="#">YouTube</a>
+                    <a href="#">Newsletter</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <a href="#">Free Tools</a>
+                    <a href="#">Code Examples</a>
+                    <a href="#">Tutorials</a>
+                    <a href="#">Documentation</a>
+                    <a href="#">Community</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 TechInsights. All rights reserved. | Made with ❤️ for developers</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Article data storage
+        const articles = {
+            1: {
+                title: "Complete Guide to Modern Web Development",
+                content: `
+                    <h2>Complete Guide to Modern Web Development</h2>
+                    <p><strong>Published:</strong> March 15, 2024 | <strong>Reading Time:</strong> 5 minutes</p>
+                    
+                    <p>Web development has evolved tremendously over the past decade. What once required multiple languages and complex setups can now be accomplished with streamlined frameworks and modern tools.</p>
+                    
+                    <h3>Essential Technologies for 2024</h3>
+                    <ul>
+                        <li><strong>Frontend:</strong> React, Vue.js, or Angular for dynamic user interfaces</li>
+                        <li><strong>Backend:</strong> Node.js, Python (Django/Flask), or Go for server-side logic</li>
+                        <li><strong>Database:</strong> PostgreSQL, MongoDB, or Firebase for data storage</li>
+                        <li><strong>Deployment:</strong> Vercel, Netlify, or AWS for hosting</li>
+                    </ul>
+                    
+                    <h3>Modern Development Workflow</h3>
+                    <p>Today's developers rely on tools like Git for version control, VS Code for editing, and npm/yarn for package management. The key is understanding how these tools work together to create efficient development environments.</p>
+                    
+                    <h3>Best Practices</h3>
+                    <p>Always prioritize code readability, implement proper testing, and focus on performance optimization. Remember that good code is not just functional—it's maintainable and scalable.</p>
+                `
+            },
+            2: {
+                title: "Artificial Intelligence in 2024: Trends and Predictions",
+                content: `
+                    <h2>Artificial Intelligence in 2024: Trends and Predictions</h2>
+                    <p><strong>Published:</strong> March 12, 2024 | <strong>Reading Time:</strong> 8 minutes</p>
+                    
+                    <p>Artificial Intelligence continues to reshape industries and redefine what's possible in technology. From generative AI to machine learning applications, 2024 is proving to be a pivotal year.</p>
+                    
+                    <h3>Key Trends to Watch</h3>
+                    <ul>
+                        <li><strong>Generative AI:</strong> Tools like ChatGPT and DALL-E are becoming mainstream</li>
+                        <li><strong>Edge Computing:</strong> AI processing moving closer to data sources</li>
+                        <li><strong>Ethical AI:</strong> Increased focus on responsible AI development</li>
+                        <li><strong>Multimodal AI:</strong> Systems that can process text, images, and audio together</li>
+                    </ul>
+                    
+                    <h3>Industry Applications</h3>
+                    <p>Healthcare, finance, and education are seeing revolutionary changes through AI implementation. Predictive analytics, automated decision-making, and personalized experiences are becoming standard.</p>
+                    
+                    <h3>Future Outlook</h3>
+                    <p>As AI becomes more accessible, developers and businesses must stay informed about capabilities, limitations, and ethical considerations. The future belongs to those who can harness AI responsibly.</p>
+                `
+            },
+            3: {
+                title: "Building Cross-Platform Mobile Apps with React Native",
+                content: `
+                    <h2>Building Cross-Platform Mobile Apps with React Native</h2>
+                    <p><strong>Published:</strong> March 10, 2024 | <strong>Reading Time:</strong> 6 minutes</p>
+                    
+                    <p>React Native has revolutionized mobile development by allowing developers to build native apps using JavaScript and React. This approach significantly reduces development time and cost.</p>
+                    
+                    <h3>Why Choose React Native?</h3>
+                    <ul>
+                        <li><strong>Code Reusability:</strong> Write once, run on both iOS and Android</li>
+                        <li><strong>Performance:</strong> Near-native performance with JavaScript bridge</li>
+                        <li><strong>Community:</strong> Large ecosystem and active community support</li>
+                        <li><strong>Cost-Effective:</strong> Reduced development time and resources</li>
+                    </ul>
+                    
+                    <h3>Getting Started</h3>
+                    <p>Begin with the React Native CLI or Expo CLI for rapid prototyping. Understanding JavaScript ES6+ and React fundamentals is essential before diving into mobile development.</p>
+                    
+                    <h3>Best Practices</h3>
+                    <p>Focus on responsive design, optimize for different screen sizes, and always test on real devices. Performance monitoring and crash reporting are crucial for production apps.</p>
+                `
+            },
+            4: {
+                title: "JavaScript ES6+ Features Every Developer Should Know",
+                content: `
+                    <h2>JavaScript ES6+ Features Every Developer Should Know</h2>
+                    <p><strong>Published:</strong> March 8, 2024 | <strong>Reading Time:</strong> 12 minutes</p>
+                    
+                    <p>Modern JavaScript has introduced powerful features that make code more readable, maintainable, and efficient. Understanding these features is essential for any JavaScript developer.</p>
+                    
+                    <h3>Essential ES6+ Features</h3>
+                    <ul>
+                        <li><strong>Arrow Functions:</strong> Cleaner syntax and lexical this binding</li>
+                        <li><strong>Destructuring:</strong> Extract values from arrays and objects easily</li>
+                        <li><strong>Template Literals:</strong> String interpolation and multi-line strings</li>
+                        <li><strong>Promises & Async/Await:</strong> Better asynchronous programming</li>
+                        <li><strong>Modules:</strong> Import and export functionality between files</li>
+                    </ul>
+                    
+                    <h3>Advanced Features</h3>
+                    <p>Optional chaining, nullish coalescing, and dynamic imports provide even more power and flexibility. These features help write more robust and maintainable code.</p>
+                    
+                    <h3>Practical Examples</h3>
+                    <p>Each feature comes with real-world examples and use cases. Understanding when and how to use these features is key to becoming a proficient JavaScript developer.</p>
+                `
+            }
+        };
+
+        // Newsletter subscription
+        function subscribe() {
+            const email = document.getElementById('emailInput').value;
+            if (email && email.includes('@')) {
+                alert('Thank you for subscribing! You\'ll receive our weekly tech updates.');
+                document.getElementById('emailInput').value = '';
+            } else {
+                alert('Please enter a valid email address.');
+            }
+        }
+
+        // Article opening functionality
+        function openArticle(id) {
+            const article = articles[id];
+            if (article) {
+                // Create article modal
+                const modal = document.createElement('div');
+                modal.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0, 0, 0, 0.8);
+                    z-index: 10000;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    padding: 20px;
+                `;
+                
+                const articleContent = document.createElement('div');
+                articleContent.style.cssText = `
+                    background: white;
+                    border-radius: 15px;
+                    padding: 2rem;
+                    max-width: 800px;
+                    max-height: 80vh;
+                    overflow-y: auto;
+                    position: relative;
+                `;
+                
+                const closeButton = document.createElement('button');
+                closeButton.innerHTML = '×';
+                closeButton.style.cssText = `
+                    position: absolute;
+                    top: 10px;
+                    right: 15px;
+                    background: none;
+                    border: none;
+                    font-size: 2rem;
+                    cursor: pointer;
+                    color: #666;
+                `;
+                
+                articleContent.innerHTML = article.content;
+                articleContent.appendChild(closeButton);
+                modal.appendChild(articleContent);
+                document.body.appendChild(modal);
+                
+                // Close modal functionality
+                closeButton.onclick = () => document.body.removeChild(modal);
+                modal.onclick = (e) => {
+                    if (e.target === modal) document.body.removeChild(modal);
+                };
+            }
+        }
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all article cards
+        document.querySelectorAll('.article-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'all 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Loading simulation for dynamic content
+        function loadMoreArticles() {
+            const articlesSection = document.querySelector('.articles-section');
+            const loadingDiv = document.createElement('div');
+            loadingDiv.innerHTML = '<div class="loading"></div> Loading more articles...';
+            loadingDiv.style.textAlign = 'center';
+            loadingDiv.style.padding = '2rem';
+            
+            articlesSection.appendChild(loadingDiv);
+            
+            setTimeout(() => {
+                loadingDiv.remove();
+                // In a real app, you would fetch more articles here
+            }, 2000);
+        }
+
+        // Add dynamic year to footer
+        document.querySelector('.footer-bottom p').innerHTML = 
+            `&copy; ${new Date().getFullYear()} TechInsights. All rights reserved. | Made with ❤️ for developers`;
+    </script>
+</body>
+</html>
